@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+
+# secrets -- never commit
+.env
+.streamlit/secrets.toml
+
+# downloaded MNIST and anything extracted from it
+data/
+
+# model checkpoints and generated image folders used for FID
+# Checkpoints ARE committed: 0.9 MB + 5.2 MB, well under GitHub's 100 MB
+# limit, so Render clones the weights with the code. No model registry
+# needed -- the whole point of training small models.
+artifacts/fid_real/
+artifacts/fid_fake/
+
+# Deliberately NOT ignored: artifacts/*.json and artifacts/*.png.
+# The loss curves, sample grids and evaluation results are the evidence
+# the README and the tests depend on. They are small and they belong in
+# the repository.

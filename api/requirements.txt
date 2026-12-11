@@ -1,0 +1,9 @@
+fastapi==0.115.0
+uvicorn==0.30.6
+pydantic==2.9.2
+torch==2.4.1
+numpy==1.26.4
+pillow==10.4.0
+supabase==2.7.4
+python-dotenv==1.0.1
+cryptography==43.0.1

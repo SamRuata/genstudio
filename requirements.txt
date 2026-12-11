@@ -1,0 +1,23 @@
+# Streamlit Community Cloud installs from this file at the repository root.
+#
+# Note what is NOT here: torch, torchvision, torch-fidelity. The interface
+# tier loads no model weights -- every image crosses the network from the
+# FastAPI service. If this file ever needs torch, the tier boundary has
+# been broken.
+#
+# The API's dependencies live in api/requirements.txt and are installed
+# separately on Render.
+
+# 1.44 or newer: st.image only accepts use_container_width from 1.41
+# onward, and 1.38 raises TypeError on it.
+streamlit==1.44.1
+requests==2.32.3
+supabase==2.7.4
+pandas==2.2.2
+pillow==10.4.0
+
+# Pinned below 18: pyarrow 18+ requires NumPy 2, and the training
+# environment in this same repository pins numpy==1.26.4 for torch 2.4.1.
+# Without this pin, running the dashboard locally in the project venv
+# fails on import.
+pyarrow==17.0.0

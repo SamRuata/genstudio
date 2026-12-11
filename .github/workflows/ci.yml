@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # No credentials in CI. The suite generates an ephemeral signing key
+      # and stubs the database; the one test that needs a live Supabase
+      # skips. A suite that cannot run without production secrets is a
+      # suite that stops being run.
+      ENVIRONMENT: ci
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install CPU torch first
+        # The default PyPI wheel pulls ~2 GB of CUDA libraries a CPU
+        # runner will never use. The CPU index gives a ~200 MB wheel.
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install API dependencies
+        # Only the serving requirements: the tests exercise the deployed
+        # surface, and torchvision / torch-fidelity are offline tools.
+        run: pip install -r api/requirements.txt pytest==8.3.3 httpx==0.27.2
+
+      - name: Run tests
+        run: pytest -q
+
+      - name: Confirm no secrets are tracked
+        run: |
+          ! git ls-files | grep -E '(^|/)\.env$|secrets\.toml$' || \
+            (echo "a secrets file is tracked" && exit 1)
