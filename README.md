@@ -13,7 +13,7 @@ A variational autoencoder and a diffusion model, trained on the same data, compa
 | **Streamlit Cloud** | https://genstudio-lbeg38pcsvvghkzvz5jwgf.streamlit.app/ |
 | **Render (API)** | https://genstudio.onrender.com — interactive docs at [`/docs`](https://genstudio.onrender.com/docs) |
 | **Supabase project reference** | `jtffvksyysdirtjzvfaa` |
-| **Product presentation (video)** | *[PASTE VIDEO LINK HERE]* |
+| **Product presentation (video)** | https://youtu.be/TL8Gg1ZBVfs |
 | **Engineering report** | [below, in this README](#engineering-report) |
 
 ---
@@ -338,4 +338,3 @@ Which leaves provenance doing something narrower and more useful than "stopping 
 
 **Lal Ruata** — sole contributor. Supabase schema, RLS policies and explicit grants; VAE implementation, training and ELBO instrumentation; DDPM implementation with cosine schedule and deterministic DDIM sampling; the FID/IS evaluation including the low-rank SVD identity that made resampling affordable and the diagnosis of the biased-bootstrap error; Ed25519 signing and the C2PA-style manifest format; the eight-endpoint FastAPI service and its Render deployment; the seven-tab Streamlit dashboard and its Streamlit Cloud deployment; the 27-test suite and GitHub Actions CI; this documentation; and the recorded presentation.
 
-**Video walkthrough:** *[PASTE VIDEO LINK HERE]*
